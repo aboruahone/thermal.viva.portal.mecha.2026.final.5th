@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f80ed">
+<title>Sonitpur Polytechnic · Thermal Engineering-II Viva-Voce</title>
+<link rel="stylesheet" href="https://cdn.lineicons.com/2.0/LineIcons.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand-left">
+    <img src="collegelogo1.png" alt="Sonitpur Polytechnic Logo" class="logo-sm" onerror="this.style.display='none'">
+    <div>
+      <div class="brand-title">SONITPUR POLYTECHNIC</div>
+      <div class="brand-sub">Dhekiajuli · Dept. of Mechanical Engineering</div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <span class="dept-tag"><i class="lni lni-bolt"></i> Thermal Engineering-II · 5th Sem</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 1. NOVA-STYLE HERO & TEACHER LOGIN PAGE -->
+  <section id="teacherLoginPage">
+    <div class="nova-hero anim-enter">
+      <div class="hero-content">
+        <span class="hero-eyebrow"><i class="lni lni-graduation"></i> Examiner Workspace</span>
+        <h1>Thermal Engineering-II<br><span>Viva-Voce Portal</span></h1>
+        <p>A clean, full-screen digital examination platform for managing 49 students, balanced 10-question randomized sets, batch-of-5 question matching, live scoring, and instant reporting.</p>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="stat-icon"><i class="lni lni-users"></i></div>
+            <div><strong>49</strong><span>Students</span></div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-icon"><i class="lni lni-library"></i></div>
+            <div><strong>175</strong><span>Questions</span></div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-icon"><i class="lni lni-layers"></i></div>
+            <div><strong>5 / Set</strong><span>Batch Mode</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card login-form-card">
+        <div class="form-badge"><i class="lni lni-lock-alt"></i> Secure Access</div>
+        <h2>Teacher Examiner Login</h2>
+        <p class="sub">Enter your name to launch the student roster and viva evaluation dashboard.</p>
+
+        <div class="form-group">
+          <label class="field-label" for="teacherNameInput">Course Instructor / Examiner Name</label>
+          <input class="field" id="teacherNameInput" placeholder="e.g., Arindom Boruah" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="teacherDeptInput">Subject / Lab Label</label>
+          <input class="field" id="teacherDeptInput" value="Thermal Engineering-II (5th Sem)" autocomplete="off">
+        </div>
+        <button class="btn btn-blue btn-pill" id="teacherLoginBtn" type="button" style="width:100%;padding:14px;">
+          Enter Examiner Dashboard <i class="lni lni-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. STUDENT ROSTER DASHBOARD -->
+  <section id="studentPage" hidden>
+    <div class="dashboard-grid anim-enter">
+      <aside class="sidebar-sticky">
+        <div class="card">
+          <div class="examiner-banner">
+            <div style="min-width:0;">
+              <div class="ex-label">Active Examiner</div>
+              <strong id="activeTeacherLabel">---</strong>
+              <span id="activeDeptLabel">---</span>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="switchTeacherBtn" type="button">Switch</button>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-box green">
+              <div class="kpi-val" id="kpiDone">0</div>
+              <div class="kpi-lbl">Completed ✓</div>
+            </div>
+            <div class="kpi-box blue">
+              <div class="kpi-val" id="kpiPending">49</div>
+              <div class="kpi-lbl">Pending</div>
+            </div>
+          </div>
+
+          <div class="batch-box">
+            <strong><i class="lni lni-layers"></i> Batch Question Set #<span id="batchNumber">1</span></strong>
+            <div id="batchUsageText">0 of 5 students used this matching set</div>
+            <button class="btn btn-yellow btn-pill" style="width:100%;padding:9px 14px;font-size:13px;" id="newBatchBtn" type="button">
+              <i class="lni lni-reload"></i> Generate New Set (Next 5)
+            </button>
+          </div>
+
+          <div class="actions-col">
+            <button class="btn btn-blue btn-pill" id="sendEmailBtn" type="button"><i class="lni lni-envelope"></i> Send Email Report</button>
+            <button class="btn btn-green btn-pill" id="downloadCsvBtn" type="button"><i class="lni lni-download"></i> Download CSV Sheet</button>
+            <button class="btn btn-red-outline btn-pill" id="clearRecordsBtn" type="button"><i class="lni lni-trash"></i> Clear All Saved Marks</button>
+          </div>
+          <div id="emailStatus" class="status-msg" aria-live="polite"></div>
+        </div>
+      </aside>
+
+      <section class="card">
+        <div class="roster-header">
+          <div>
+            <h2>Student Roster (<span id="completedCount">0</span> / <span id="totalRosterCount">49</span> Done)</h2>
+            <span class="sub-inline">Click any completed student's name to review their Q&amp;A performance.</span>
+          </div>
+          <div class="roster-toolbar">
+            <input class="field search-field" id="rosterSearch" placeholder="Search name or roll no...">
+            <button class="btn btn-secondary active-filter btn-sm" id="filterAllBtn" type="button">All</button>
+            <button class="btn btn-secondary btn-sm" id="filterPendingBtn" type="button">Pending</button>
+            <button class="btn btn-secondary btn-sm" id="filterDoneBtn" type="button">Done ✓</button>
+          </div>
+        </div>
+
+        <div id="rosterGrid" class="roster-grid"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- 3. FULL-WIDTH VIVA ASSESSMENT PAGE -->
+  <section id="vivaPage" hidden>
+    <div class="sticky-bar">
+      <div class="sticky-main">
+        <div class="student-meta">
+          <strong id="activeStudentName">Student Name</strong>
+          <span id="activeStudentRoll">Roll No: ---</span>
+        </div>
+        <div class="sticky-actions">
+          <div class="score-pill">
+            Score: <span id="liveScore">0</span> / <span id="maxScore">10</span>
+          </div>
+          <button class="btn btn-green btn-pill" id="saveVivaBtnTop" type="button"><i class="lni lni-checkmark-circle"></i> Save &amp; Return</button>
+          <button class="btn btn-secondary btn-pill" id="cancelVivaBtnTop" type="button">Cancel</button>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-meta">
+        <span id="markedProgressLabel">0 of 10 questions marked</span>
+        <span>Shortcuts: <strong>1</strong> = Correct · <strong>2</strong> = Incorrect · <strong>N</strong> = Next Unmarked</span>
+      </div>
+    </div>
+
+    <div id="questionsList" class="questions-grid"></div>
+
+    <div class="actions" style="margin-top:24px;justify-content:flex-end;">
+      <button class="btn btn-secondary btn-pill" id="cancelVivaBtn" type="button">Back to Roster (Without Saving)</button>
+      <button class="btn btn-green btn-pill" id="saveVivaBtn" type="button" style="padding:12px 26px;">
+        <i class="lni lni-checkmark-circle"></i> Save Student Viva Marks &amp; Return
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. INDIVIDUAL STUDENT PERFORMANCE MODAL -->
+  <div id="reviewModal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <strong id="modalStudentTitle" style="font-size:17px;color:var(--nova-navy);">Student Performance</strong>
+          <div id="modalStudentSub" style="font-size:12.5px;color:var(--muted);"></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="closeModalBtn" type="button">Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <iframe name="appsScriptTarget" id="appsScriptTarget" hidden></iframe>
+</main>
+
+<footer class="footer">Sonitpur Polytechnic, Dhekiajuli · Thermal Engineering-II Viva-Voce Portal</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
